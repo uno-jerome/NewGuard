@@ -135,27 +135,53 @@ NewGuard/
 
 ### Quickstart
 
-1. Install dependencies from the repository root:
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/uno-jerome/NewGuard.git
+   cd NewGuard
+   ```
+
+2. Install and start MongoDB (if running locally):
+
+   Windows:
+
+   ```powershell
+   winget install MongoDB.Server
+   net start MongoDB
+   ```
+
+   Linux (systemd):
+
+   ```bash
+   sudo systemctl start mongod
+   ```
+
+3. Install dependencies from the repository root:
 
    ```bash
    npm install
    npm run install:all
    ```
 
-2. Create `backend/.env` from `backend/.env.example`:
+4. Create `backend/.env` from `backend/.env.example`:
 
    ```bash
+   # Linux, macOS, or PowerShell
    cp backend/.env.example backend/.env
+
+   # Windows Command Prompt
+   copy backend\.env.example backend\.env
    ```
 
-3. Ensure MongoDB is running, seed demo data, and start both dev servers:
+5. Seed demo data and start both dev servers:
 
    ```bash
    npm run seed
    npm run dev
    ```
 
-   Backend runs on `http://localhost:5000`; frontend runs on `http://localhost:5173` (Vite also proxies `/api` to `http://localhost:5000`).
+   Backend runs on `http://localhost:5000`; frontend runs on `http://localhost:5173` (Vite also proxies `/api` to `http://localhost:5000`). On Windows PowerShell, if script execution blocks `npm`, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` or use `npm.cmd run dev`.
 
 ### Environment Variables
 

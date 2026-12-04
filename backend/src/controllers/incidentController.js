@@ -283,7 +283,7 @@ export const exportDossier = async (req, res) => {
       details: 'Case report exported as PDF',
       ipAddress: req.ip || '127.0.0.1',
     });
-    return generateDossierPDF(incident, logs, res);
+    return generateDossierPDF(incident, logs, res, req.user);
   } catch (error) {
     if (res.headersSent) return res.end();
     const status = isClientError(error) ? 400 : 500;
